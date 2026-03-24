@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f5f0dc;
+  --cream-light: #fdf9ee;
+  --cream-border: #e8dfc0;
+  --salmon: #f4c5a8;
+  --salmon-mid: #ebb995;
+  --text-dark: #2a2a2a;
+  --text-mid: #555;
+  --text-light: #888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f4eb;
+  color: var(--text-dark);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0ebe0; }
+::-webkit-scrollbar-thumb { background: #d4c99a; border-radius: 3px; }
+
+/* Checkbox custom */
+.habit-checkbox {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+  position: relative;
+  flex-shrink: 0;
+}
+.habit-checkbox:checked {
+  background: #c8a96e;
+  border-color: #c8a96e;
+}
+.habit-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  font-size: 11px;
+  color: white;
+  font-weight: bold;
+}
+.habit-checkbox:hover {
+  border-color: #c8a96e;
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+.tooltip:hover .tooltip-text {
+  display: block;
+}
+.tooltip-text {
+  display: none;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 50;
+}
+
+@media (max-width: 768px) {
+  .tracker-grid {
+    font-size: 10px;
+  }
+}
